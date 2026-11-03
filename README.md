@@ -10,9 +10,9 @@ Cuatro aplicaciones independientes para explorar los temas del curso con React, 
 | 1 | Electricidad, Campo Eléctrico y Potencial Eléctrico | Implementada; revisión específica en Firefox pendiente |
 | 2 | Capacitores y Dieléctricos | Implementada; verificación visual pendiente |
 | 3 | Corriente Eléctrica y Ley de Ohm | Implementada; 24 pruebas automáticas aprobadas |
-| 4 | Fuerza y Campo Magnético | Pendiente |
+| 4 | Fuerza y Campo Magnético | Implementada; 28 pruebas automáticas aprobadas |
 
-Las carpetas de las unidades pendientes contienen únicamente una nota de estado; sus aplicaciones se desarrollarán por separado.
+Las cuatro unidades tienen aplicaciones independientes. Sus guías detallan las verificaciones realizadas y las limitaciones de cada modelo.
 
 ## Ejecutar la Unidad 1
 
@@ -64,5 +64,19 @@ npm run dev
 Abre la dirección indicada por Vite. Pruebas: `npm test`. Compilación: `npm run build`. Se comprobaron los controles y la adaptación a laptop y móvil en el navegador integrado; la revisión específica en Firefox está pendiente.
 
 [Guía de la Unidad 3](Unidad%203%20-%20Corriente%20Electrica%20y%20Ley%20de%20Ohm/GUIA_DEL_PROYECTO.md).
+
+## Ejecutar la Unidad 4
+
+Incluye dipolo magnético con líneas integradas y región excluida, campo de conductor infinito, campo axial de espira y fuerza de Lorentz con trayectorias RK4. Dispone de ejemplos circulares, helicoidales, eléctricos y de campos cruzados, vista 3D con Three.js y proyección XY.
+
+```bash
+cd "Unidad 4 - Fuerza y Campo Magnetico"
+npm install
+npm run dev
+```
+
+Abre la dirección indicada por Vite. Pruebas: `npm test`. Compilación: `npm run build`. La vista 3D requiere WebGL2; las gráficas del imán y las corrientes son SVG. Se comprobaron controles y vistas en el navegador integrado; la revisión específica en Firefox está pendiente.
+
+[Guía de la Unidad 4](Unidad%204%20-%20Fuerza%20y%20Campo%20Magnetico/GUIA_DEL_PROYECTO.md).
 
 Repositorio público: [Fisica-II-Simuladores](https://github.com/kakatsumi/Fisica-II-Simuladores). Cualquier persona puede consultar y descargar el código.
