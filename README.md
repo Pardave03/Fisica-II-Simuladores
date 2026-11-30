@@ -1,82 +1,98 @@
 # Simuladores Interactivos de Física II
 
-Universidad Peruana Unión (UPeU) · Física II  
-Desarrollador: Pedro Ricardo Alva Pardave · GitHub: [kakatsumi](https://github.com/kakatsumi)
+Cuatro aplicaciones web independientes para explorar los temas de Física II con visualizaciones interactivas: campo y potencial eléctricos, capacitores y dieléctricos, circuitos de corriente continua y campo magnético.
 
-Cuatro aplicaciones independientes para explorar los temas del curso con React, Vite, JavaScript, CSS y representaciones gráficas.
+Universidad Peruana Unión (UPeU) · Física II
+Desarrollador original: Pedro Ricardo Alva Pardave · Repositorio: [Pardave03/Fisica-II-Simuladores](https://github.com/Pardave03/Fisica-II-Simuladores)
 
-| Unidad | Tema | Estado |
-| --- | --- | --- |
-| 1 | Electricidad, Campo Eléctrico y Potencial Eléctrico | Implementada; revisión específica en Firefox pendiente |
-| 2 | Capacitores y Dieléctricos | Implementada; verificación visual pendiente |
-| 3 | Corriente Eléctrica y Ley de Ohm | Implementada; 24 pruebas automáticas aprobadas |
-| 4 | Fuerza y Campo Magnético | Implementada; 28 pruebas automáticas aprobadas |
+## Unidades
 
-Las cuatro unidades tienen aplicaciones independientes. Sus guías detallan las verificaciones realizadas y las limitaciones de cada modelo.
+| Unidad | Tema | Carpeta | Estado |
+| --- | --- | --- | --- |
+| 1 | Electricidad, Campo Eléctrico y Potencial Eléctrico | `Unidad 1 - Electricidad y Campo Electrico/` | Implementada; revisión específica en Firefox pendiente |
+| 2 | Capacitores y Dieléctricos | `Unidad 2 - Capacitores y Dielectricos/` | Implementada; verificación visual pendiente |
+| 3 | Corriente Eléctrica y Ley de Ohm | `Unidad 3 - Corriente Electrica y Ley de Ohm/` | Implementada; 24 pruebas automáticas aprobadas |
+| 4 | Fuerza y Campo Magnético | `Unidad 4 - Fuerza y Campo Magnetico/` | Implementada; 28 pruebas automáticas aprobadas |
 
-## Ejecutar la Unidad 1
+Cada unidad es una aplicación independiente con su propio `package.json`, y su guía (`GUIA_DEL_PROYECTO.md`) detalla las verificaciones realizadas y las limitaciones del modelo.
 
-Incluye hasta 10 cargas editables, cuatro ejemplos, campo y potencial por superposición, vista Canvas 2D, vista Three.js 3D, equipotenciales y trayectoria de una partícula con RK4. No utiliza backend ni base de datos.
+## Tecnologías
 
-Desde la carpeta del repositorio, con Node.js 22.22.1 o un entorno compatible con Vite:
+- React 19 y Vite 8
+- JavaScript y CSS
+- SVG y Canvas 2D para las gráficas
+- Three.js (solo en las unidades 1 y 4, para la vista 3D)
+- Pruebas con el test runner de Node.js (`node --test`)
+
+No usan backend, base de datos ni servicios externos durante la ejecución.
+
+## Estructura del repositorio
+
+```text
+Fisica-II-Simuladores/
+├── AGENTS.md
+├── Unidad 1 - Electricidad y Campo Electrico/
+│   ├── src/                 # main.jsx, physics.js, View2D.jsx, View3D.jsx, trajectory.js, contours.js, pruebas
+│   ├── index.html
+│   ├── package.json
+│   └── GUIA_DEL_PROYECTO.md
+├── Unidad 1 - Electricidad Campo Electrico y Potencial Electrico/
+│   └── README.md            # Carpeta inicial que enlaza a la aplicación de la Unidad 1
+├── Unidad 2 - Capacitores y Dielectricos/
+│   ├── src/                 # main.jsx, physics.js, pruebas
+│   └── ...
+├── Unidad 3 - Corriente Electrica y Ley de Ohm/
+│   ├── src/                 # main.jsx, physics.js, CircuitDiagram.jsx, pruebas
+│   └── ...
+└── Unidad 4 - Fuerza y Campo Magnetico/
+    ├── src/                 # physics.js, magneticFields.js, trajectory.js, MagneticView2D.jsx, MagneticView3D.jsx, pruebas
+    └── ...
+```
+
+## Requisitos
+
+- Node.js compatible con Vite 8. El proyecto se comprobó con Node.js 22.22.1.
+- npm
+- Para la vista 3D (unidades 1 y 4): navegador con WebGL2 y aceleración gráfica.
+
+## Instalación
+
+```bash
+git clone https://github.com/Pardave03/Fisica-II-Simuladores.git
+cd Fisica-II-Simuladores
+```
+
+Cada unidad se instala por separado. No hay variables de entorno que configurar.
+
+## Cómo ejecutar una unidad
+
+Desde la carpeta de la unidad elegida:
 
 ```bash
 cd "Unidad 1 - Electricidad y Campo Electrico"
 npm install
-npm run dev
+npm run dev        # Servidor de desarrollo; abre la dirección que indique Vite
 ```
 
-Abre la dirección indicada por Vite. Pruebas: `npm test`. Compilación: `npm run build`. La vista 3D requiere WebGL2 y aceleración gráfica.
-
-[Guía de la Unidad 1](Unidad%201%20-%20Electricidad%20y%20Campo%20Electrico/GUIA_DEL_PROYECTO.md).
-
-La carpeta anterior `Unidad 1 - Electricidad Campo Electrico y Potencial Electrico` conserva una nota que enlaza a esta aplicación; no contiene un segundo simulador.
-
-## Ejecutar la Unidad 2
-
-Requiere Node.js compatible con Vite (el proyecto se comprobó con Node.js 22.22.1) y npm.
+Otros comandos disponibles en cada unidad:
 
 ```bash
-git clone https://github.com/kakatsumi/Fisica-II-Simuladores.git
-cd "Fisica-II-Simuladores/Unidad 2 - Capacitores y Dielectricos"
-npm install
-npm run dev
+npm test           # Pruebas automáticas
+npm run build      # Compilación de producción
+npm run preview    # Sirve el build generado
 ```
 
-Abre en el navegador la dirección indicada por Vite. Detén el servidor con Ctrl+C.
+Para detener el servidor de desarrollo, usa Ctrl+C.
 
-Pruebas: `npm test`. Compilación: `npm run build`.
+## Funcionalidades por unidad
 
-[Guía de la Unidad 2](Unidad%202%20-%20Capacitores%20y%20Dielectricos/GUIA_DEL_PROYECTO.md).
+- **Unidad 1 – Electricidad y campo/potencial eléctrico:** hasta 10 cargas editables, cuatro ejemplos, cálculo de campo y potencial por superposición, vista 2D (Canvas) y 3D (Three.js), equipotenciales y trayectoria de una partícula con RK4.
+- **Unidad 2 – Capacitores y dieléctricos:** simulador de capacitores con dieléctricos (ver `GUIA_DEL_PROYECTO.md` de la unidad para el alcance exacto; por completar en este README).
+- **Unidad 3 – Corriente y Ley de Ohm:** selección de la incógnita de la Ley de Ohm, circuitos en serie, paralelo y mixtos (R1 en serie con un grupo paralelo), diagramas SVG, resultados por resistencia y sustituciones de fórmulas.
+- **Unidad 4 – Fuerza y campo magnético:** dipolo magnético con líneas de campo, campo de conductor infinito, campo axial de una espira, fuerza de Lorentz con trayectorias RK4, ejemplos circulares, helicoidales y de campos cruzados, vista 3D y proyección XY.
 
-## Ejecutar la Unidad 3
+## Autor
 
-Incluye Ley de Ohm con selección de incógnita, circuitos en serie, paralelo y mixtos (R1 en serie con un grupo paralelo). Ofrece diagramas SVG, resultados por resistencia, fórmulas y sustituciones. Utiliza React, Vite, JavaScript y CSS, sin backend ni servicios externos durante su ejecución.
+**Pardave03**
 
-Desde la carpeta del repositorio:
-
-```bash
-cd "Unidad 3 - Corriente Electrica y Ley de Ohm"
-npm install
-npm run dev
-```
-
-Abre la dirección indicada por Vite. Pruebas: `npm test`. Compilación: `npm run build`. Se comprobaron los controles y la adaptación a laptop y móvil en el navegador integrado; la revisión específica en Firefox está pendiente.
-
-[Guía de la Unidad 3](Unidad%203%20-%20Corriente%20Electrica%20y%20Ley%20de%20Ohm/GUIA_DEL_PROYECTO.md).
-
-## Ejecutar la Unidad 4
-
-Incluye dipolo magnético con líneas integradas y región excluida, campo de conductor infinito, campo axial de espira y fuerza de Lorentz con trayectorias RK4. Dispone de ejemplos circulares, helicoidales, eléctricos y de campos cruzados, vista 3D con Three.js y proyección XY.
-
-```bash
-cd "Unidad 4 - Fuerza y Campo Magnetico"
-npm install
-npm run dev
-```
-
-Abre la dirección indicada por Vite. Pruebas: `npm test`. Compilación: `npm run build`. La vista 3D requiere WebGL2; las gráficas del imán y las corrientes son SVG. Se comprobaron controles y vistas en el navegador integrado; la revisión específica en Firefox está pendiente.
-
-[Guía de la Unidad 4](Unidad%204%20-%20Fuerza%20y%20Campo%20Magnetico/GUIA_DEL_PROYECTO.md).
-
-Repositorio público: [Fisica-II-Simuladores](https://github.com/kakatsumi/Fisica-II-Simuladores). Cualquier persona puede consultar y descargar el código.
+Desarrollador original indicado en el proyecto: Pedro Ricardo Alva Pardave.
